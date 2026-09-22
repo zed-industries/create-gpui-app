@@ -55,6 +55,53 @@ my-app
 
 `create-gpui-app` with no arguments will create a new app called `gpui-app`.
 
+### Zed-style Projects
+
+To generate a project using Zed's binary layout, pass `--zed`:
+
+```sh
+create-gpui-app --zed --name my-app
+cd my-app
+```
+
+This keeps the default single-crate project layout, but uses an explicit binary target with a source file named after the app instead of `src/main.rs`:
+
+```
+my-app
+├── src
+│   └── my-app.rs
+├── Cargo.toml
+├── README.md
+```
+
+The generated `Cargo.toml` includes:
+
+```toml
+[[bin]]
+name = "my-app"
+path = "src/my-app.rs"
+```
+
+You can also combine `--zed` with `--workspace`:
+
+```sh
+create-gpui-app --workspace --zed --name my-app
+cd my-app
+```
+
+This applies the same binary layout inside the workspace crate:
+
+```
+my-app
+├── Cargo.toml
+├── crates
+│   └── my-app
+│       ├── Cargo.toml
+│       └── src
+│           └── my-app.rs
+└── README.md
+```
+
 ### Running the App
 
 - During development: `cargo run`
