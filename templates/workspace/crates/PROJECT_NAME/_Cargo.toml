@@ -10,3 +10,17 @@ path = "src/main.rs"
 
 [dependencies]
 gpui.workspace = true
+
+# The workspace root pins the shared versions; enable only the
+# gpui_platform features required by the target OS:
+# - macOS: font-kit
+# - Linux: wayland, x11
+# - Windows: no extra features
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui_platform = { workspace = true, features = ["font-kit"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+gpui_platform = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { workspace = true, features = ["wayland", "x11"] }

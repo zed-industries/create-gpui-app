@@ -1,9 +1,10 @@
 use gpui::*;
- 
+use gpui_platform::application;
+
 struct HelloWorld {
     text: SharedString,
 }
- 
+
 impl Render for HelloWorld {
     fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
         div()
@@ -19,12 +20,13 @@ impl Render for HelloWorld {
 }
 
 fn main() {
-    Application::new().run(|cx: &mut App| {
+    application().run(|cx: &mut App| {
         cx.open_window(WindowOptions::default(), |_, cx| {
             cx.new(|_cx| HelloWorld {
                 text: "World".into(),
             })
         })
-        .unwrap();
+        .detach_and_log_err(cx);
+        cx.activate(true);
     });
 }

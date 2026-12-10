@@ -4,7 +4,23 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-gpui = { git = "https://github.com/zed-industries/zed" }
+# gpui and gpui_platform are released together and must use the same GPUI
+# release series (0.3.x).
+gpui = "0.3"
+
+# Enable only the gpui_platform features required by the target OS:
+# - macOS: font-kit
+# - Linux: wayland, x11
+# - Windows: no extra features
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui_platform = { version = "0.3", features = ["font-kit"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+gpui_platform = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "0.3", features = ["wayland", "x11"] }
+
 # smallvec is included here for convenience, it is used by gpui when creating
 # components that can have children. uncomment this line or
 # use `cargo add smallvec` to add it to your project
