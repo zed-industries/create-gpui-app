@@ -1,6 +1,6 @@
 # Create GPUI App
 
-Create a new [GPUI](https://www.gpui.rs/) app in a single command.
+Create a new [GPUI](https://gpui.rs/) app in a single command.
 
 GPUI is a fast, productive UI framework for Rust from the creators of [Zed](https://zed.dev/).
 
@@ -61,7 +61,7 @@ my-app
 - For production/performance testing: `cargo build --release`
 
 ### Troubleshooting
-See the [zed development troubleshooting guide](https://github.com/zed-industries/zed/blob/main/docs/src/development/macos.md#troubleshooting) for assistance with common errors.
+See the [GPUI troubleshooting guide](https://gpui.rs/docs/troubleshooting/) for assistance with common errors.
 
 ## Contributing
 
